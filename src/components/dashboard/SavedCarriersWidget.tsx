@@ -78,6 +78,7 @@ export function SavedCarriersWidget() {
           </p>
           <Link
             to="/board"
+            search={{} as never}
             className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-secondary hover:underline"
           >
             Browse loads →

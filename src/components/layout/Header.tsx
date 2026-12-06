@@ -29,7 +29,7 @@ export function Header({ onLogin }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { user, profile } = useAuth();
   const { pathname } = useLocation();
-  const isAdmin = profile?.role === "admin" || profile?.role === "owner";
+  const isAdmin = profile?.role === "owner";
 
   const signOut = async () => {
     await supabase.auth.signOut();
@@ -57,7 +57,7 @@ export function Header({ onLogin }: HeaderProps) {
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((l) => {
-              const active = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
+              const active = pathname === l.to || pathname.startsWith(l.to);
               return (
                 <Link
                   key={l.to}
@@ -146,7 +146,7 @@ export function Header({ onLogin }: HeaderProps) {
           <div className="border-t border-border bg-background md:hidden">
             <div className="mx-auto flex max-w-7xl flex-col px-4 py-3 gap-0.5">
               {NAV_LINKS.map((l) => {
-                const active = pathname === l.to || (l.to !== "/" && pathname.startsWith(l.to));
+                const active = pathname === l.to || pathname.startsWith(l.to);
                 return (
                   <Link
                     key={l.to}

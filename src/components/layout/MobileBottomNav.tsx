@@ -21,7 +21,9 @@ export function MobileBottomNav() {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto grid max-w-md grid-cols-6">
-        {TABS.map(({ to, label, icon: Icon, primary }) => {
+        {TABS.map((tab) => {
+          const { to, label, icon: Icon } = tab;
+          const primary = "primary" in tab ? tab.primary : false;
           const active = pathname === to || (to !== "/board" && pathname.startsWith(to));
           return (
             <li key={to}>

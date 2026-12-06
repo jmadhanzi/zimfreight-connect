@@ -178,7 +178,7 @@ function CarrierSections() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <CarrierBookings bookings={bookings} onRefresh={refresh} />
+        <CarrierBookings bookings={bookings} onChange={refresh} />
         <SavedLoadsGrid items={saved} />
       </div>
 
@@ -193,7 +193,7 @@ function CarrierSections() {
 function BrokerSections() {
   const stats = useBrokerStats();
   const { loads, refresh } = useBrokerLoads();
-  const { bids } = useIncomingBids();
+  const { bids, refresh: refreshBids } = useIncomingBids();
   const pending = loads.filter((l) => l.status === "available").length;
 
   return (
@@ -215,14 +215,14 @@ function BrokerSections() {
         />
         <StatsCard
           label="Total bids"
-          value={String(stats?.total_bids ?? 0)}
+          value={String(stats?.bids_received ?? 0)}
           sub="received"
           icon={MessageSquare}
           accent="gold"
         />
         <StatsCard
           label="Avg fill time"
-          value={stats?.avg_fill_hours ? `${stats.avg_fill_hours}h` : "—"}
+          value={stats?.avg_hours_to_fill ? `${stats.avg_hours_to_fill}h` : "—"}
           sub="hours to fill"
           icon={Clock}
           accent="neutral"
@@ -237,8 +237,8 @@ function BrokerSections() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <BrokerLoadsTable loads={loads} onRefresh={refresh} />
-        <IncomingBids bids={bids} />
+        <BrokerLoadsTable loads={loads} onChange={refresh} />
+        <IncomingBids bids={bids} onChange={refreshBids} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -250,8 +250,10 @@ function BrokerSections() {
 }
 
 function SharedSections() {
-  const { routes } = useSavedRoutes();
-  const { statuses } = useBorderStatus();
+  const routes = useSavedRoutes();
+  const statuses = useBorderStatus();
+  const rates = useRouteRates(20);
+  const { bookings } = useCarrierBookings();
 
   return (
     <section className="space-y-6">
@@ -263,17 +265,17 @@ function SharedSections() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <RatePerformanceChart />
-        <TopRoutesChart />
+        <RatePerformanceChart bookings={bookings} marketAvg={2.84} />
+        <TopRoutesChart bookings={bookings} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <RouteIntelligence routes={routes} />
-        <BorderStatusGrid statuses={statuses} />
+        <RouteIntelligence saved={routes} allRates={rates} />
+        <BorderStatusGrid borders={statuses} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <RoutePopularityChart />
+        <RoutePopularityChart rates={rates} />
         <ZwlChart />
       </div>
     </section>
