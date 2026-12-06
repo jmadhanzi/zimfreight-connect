@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { useEffect, useMemo, useState } from "react";
@@ -15,7 +15,7 @@ import { BoardSidebar } from "@/components/loads/Sidebar";
 import { AuthModal } from "@/components/auth/AuthModal";
 import type { Load, SortKey } from "@/types";
 import { FREE_LOAD_LIMIT, PLAN_LEVEL, type PlanTier } from "@/types";
-import { Lock } from "lucide-react";
+import { Lock, Sparkles } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { PricingModal } from "@/components/paywall/PricingModal";
@@ -210,6 +210,10 @@ function LoadBoardPage() {
                 zwlRate={zwlRate}
               />
             )}
+            <Link to="/match" className="flex items-center justify-between gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2.5 text-sm transition-colors hover:bg-primary/10">
+              <span className="flex min-w-0 items-center gap-2"><Sparkles className="h-4 w-4 shrink-0 text-primary" /><span className="truncate">Let AI pick the best loads for your truck and routes</span></span>
+              <span className="shrink-0 font-mono text-xs uppercase tracking-widest text-primary">AI Match →</span>
+            </Link>
             {returnCount > 0 && returnOrigin && returnDest && (
               <BackloadFinder
                 origin={returnOrigin}

@@ -15,6 +15,7 @@ import {
 
 const NAV_LINKS = [
   { to: "/board", label: "Load Board" },
+  { to: "/match", label: "AI Match" },
   { to: "/trucks", label: "Trucks" },
   { to: "/map", label: "Map" },
   { to: "/pricing", label: "Pricing" },

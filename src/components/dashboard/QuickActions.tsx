@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Search, Plus, Bot, BarChart3, ArrowRight } from "lucide-react";
+import { Search, Plus, Bot, BarChart3, ArrowRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const ACTIONS = [
@@ -8,6 +8,12 @@ const ACTIONS = [
     label: "Find Loads",
     desc: "Browse 800+ live loads",
     icon: Search,
+  },
+  {
+    to: "/match" as const,
+    label: "AI Match",
+    desc: "Loads picked for your truck",
+    icon: Sparkles,
   },
   {
     to: "/post" as const,
@@ -32,7 +38,7 @@ const ACTIONS = [
 
 export function QuickActions() {
   return (
-    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
       {ACTIONS.map((a) => {
         const Icon = a.icon;
         return (

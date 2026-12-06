@@ -9,88 +9,29 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TrucksRouteImport } from './routes/trucks'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as PostRouteImport } from './routes/post'
-import { Route as OnboardingRouteImport } from './routes/onboarding'
-import { Route as MapRouteImport } from './routes/map'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as GitStatusRouteImport } from './routes/git-status'
-import { Route as FuelRouteImport } from './routes/fuel'
-import { Route as ExpensesRouteImport } from './routes/expenses'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as BoardRouteImport } from './routes/board'
-import { Route as AiAgentRouteImport } from './routes/ai-agent'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TrucksPostRouteImport } from './routes/trucks.post'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AiAgentRouteImport } from './routes/ai-agent'
+import { Route as BoardRouteImport } from './routes/board'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ExpensesRouteImport } from './routes/expenses'
+import { Route as FuelRouteImport } from './routes/fuel'
+import { Route as GitStatusRouteImport } from './routes/git-status'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as MatchRouteImport } from './routes/match'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as PostRouteImport } from './routes/post'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as TrucksRouteImport } from './routes/trucks'
 import { Route as PostBulkRouteImport } from './routes/post.bulk'
+import { Route as TrucksPostRouteImport } from './routes/trucks.post'
 import { Route as ShipmentsIdDocumentsRouteImport } from './routes/shipments.$id.documents'
 
-const TrucksRoute = TrucksRouteImport.update({
-  id: '/trucks',
-  path: '/trucks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostRoute = PostRouteImport.update({
-  id: '/post',
-  path: '/post',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapRoute = MapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GitStatusRoute = GitStatusRouteImport.update({
-  id: '/git-status',
-  path: '/git-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FuelRoute = FuelRouteImport.update({
-  id: '/fuel',
-  path: '/fuel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExpensesRoute = ExpensesRouteImport.update({
-  id: '/expenses',
-  path: '/expenses',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BoardRoute = BoardRouteImport.update({
-  id: '/board',
-  path: '/board',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiAgentRoute = AiAgentRouteImport.update({
-  id: '/ai-agent',
-  path: '/ai-agent',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -98,20 +39,85 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AiAgentRoute = AiAgentRouteImport.update({
+  id: '/ai-agent',
+  path: '/ai-agent',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrucksPostRoute = TrucksPostRouteImport.update({
+const BoardRoute = BoardRouteImport.update({
+  id: '/board',
+  path: '/board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpensesRoute = ExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuelRoute = FuelRouteImport.update({
+  id: '/fuel',
+  path: '/fuel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GitStatusRoute = GitStatusRouteImport.update({
+  id: '/git-status',
+  path: '/git-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MatchRoute = MatchRouteImport.update({
+  id: '/match',
+  path: '/match',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostRoute = PostRouteImport.update({
   id: '/post',
   path: '/post',
-  getParentRoute: () => TrucksRoute,
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrucksRoute = TrucksRouteImport.update({
+  id: '/trucks',
+  path: '/trucks',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PostBulkRoute = PostBulkRouteImport.update({
   id: '/bulk',
   path: '/bulk',
   getParentRoute: () => PostRoute,
+} as any)
+const TrucksPostRoute = TrucksPostRouteImport.update({
+  id: '/post',
+  path: '/post',
+  getParentRoute: () => TrucksRoute,
 } as any)
 const ShipmentsIdDocumentsRoute = ShipmentsIdDocumentsRouteImport.update({
   id: '/shipments/$id/documents',
@@ -130,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/git-status': typeof GitStatusRoute
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
+  '/match': typeof MatchRoute
   '/onboarding': typeof OnboardingRoute
   '/post': typeof PostRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/git-status': typeof GitStatusRoute
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
+  '/match': typeof MatchRoute
   '/onboarding': typeof OnboardingRoute
   '/post': typeof PostRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -171,6 +179,7 @@ export interface FileRoutesById {
   '/git-status': typeof GitStatusRoute
   '/login': typeof LoginRoute
   '/map': typeof MapRoute
+  '/match': typeof MatchRoute
   '/onboarding': typeof OnboardingRoute
   '/post': typeof PostRouteWithChildren
   '/pricing': typeof PricingRoute
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/git-status'
     | '/login'
     | '/map'
+    | '/match'
     | '/onboarding'
     | '/post'
     | '/pricing'
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/git-status'
     | '/login'
     | '/map'
+    | '/match'
     | '/onboarding'
     | '/post'
     | '/pricing'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/git-status'
     | '/login'
     | '/map'
+    | '/match'
     | '/onboarding'
     | '/post'
     | '/pricing'
@@ -254,6 +266,7 @@ export interface RootRouteChildren {
   GitStatusRoute: typeof GitStatusRoute
   LoginRoute: typeof LoginRoute
   MapRoute: typeof MapRoute
+  MatchRoute: typeof MatchRoute
   OnboardingRoute: typeof OnboardingRoute
   PostRoute: typeof PostRouteWithChildren
   PricingRoute: typeof PricingRoute
@@ -264,95 +277,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/trucks': {
-      id: '/trucks'
-      path: '/trucks'
-      fullPath: '/trucks'
-      preLoaderRoute: typeof TrucksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/post': {
-      id: '/post'
-      path: '/post'
-      fullPath: '/post'
-      preLoaderRoute: typeof PostRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/map': {
-      id: '/map'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/git-status': {
-      id: '/git-status'
-      path: '/git-status'
-      fullPath: '/git-status'
-      preLoaderRoute: typeof GitStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fuel': {
-      id: '/fuel'
-      path: '/fuel'
-      fullPath: '/fuel'
-      preLoaderRoute: typeof FuelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/expenses': {
-      id: '/expenses'
-      path: '/expenses'
-      fullPath: '/expenses'
-      preLoaderRoute: typeof ExpensesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/board': {
-      id: '/board'
-      path: '/board'
-      fullPath: '/board'
-      preLoaderRoute: typeof BoardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-agent': {
-      id: '/ai-agent'
-      path: '/ai-agent'
-      fullPath: '/ai-agent'
-      preLoaderRoute: typeof AiAgentRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -362,19 +291,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/ai-agent': {
+      id: '/ai-agent'
+      path: '/ai-agent'
+      fullPath: '/ai-agent'
+      preLoaderRoute: typeof AiAgentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/trucks/post': {
-      id: '/trucks/post'
+    '/board': {
+      id: '/board'
+      path: '/board'
+      fullPath: '/board'
+      preLoaderRoute: typeof BoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expenses': {
+      id: '/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof ExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fuel': {
+      id: '/fuel'
+      path: '/fuel'
+      fullPath: '/fuel'
+      preLoaderRoute: typeof FuelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/git-status': {
+      id: '/git-status'
+      path: '/git-status'
+      fullPath: '/git-status'
+      preLoaderRoute: typeof GitStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/match': {
+      id: '/match'
+      path: '/match'
+      fullPath: '/match'
+      preLoaderRoute: typeof MatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post': {
+      id: '/post'
       path: '/post'
-      fullPath: '/trucks/post'
-      preLoaderRoute: typeof TrucksPostRouteImport
-      parentRoute: typeof TrucksRoute
+      fullPath: '/post'
+      preLoaderRoute: typeof PostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trucks': {
+      id: '/trucks'
+      path: '/trucks'
+      fullPath: '/trucks'
+      preLoaderRoute: typeof TrucksRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/post/bulk': {
       id: '/post/bulk'
@@ -382,6 +395,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/post/bulk'
       preLoaderRoute: typeof PostBulkRouteImport
       parentRoute: typeof PostRoute
+    }
+    '/trucks/post': {
+      id: '/trucks/post'
+      path: '/post'
+      fullPath: '/trucks/post'
+      preLoaderRoute: typeof TrucksPostRouteImport
+      parentRoute: typeof TrucksRoute
     }
     '/shipments/$id/documents': {
       id: '/shipments/$id/documents'
@@ -425,6 +445,7 @@ const rootRouteChildren: RootRouteChildren = {
   GitStatusRoute: GitStatusRoute,
   LoginRoute: LoginRoute,
   MapRoute: MapRoute,
+  MatchRoute: MatchRoute,
   OnboardingRoute: OnboardingRoute,
   PostRoute: PostRouteWithChildren,
   PricingRoute: PricingRoute,
@@ -437,10 +458,11 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
