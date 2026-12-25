@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiAgentRouteImport } from './routes/ai-agent'
 import { Route as BoardRouteImport } from './routes/board'
+import { Route as CarrierAvailabilityRouteImport } from './routes/carrier-availability'
+import { Route as CarrierMatchRouteImport } from './routes/carrier-match'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ExpensesRouteImport } from './routes/expenses'
 import { Route as FuelRouteImport } from './routes/fuel'
@@ -47,6 +49,16 @@ const AiAgentRoute = AiAgentRouteImport.update({
 const BoardRoute = BoardRouteImport.update({
   id: '/board',
   path: '/board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrierAvailabilityRoute = CarrierAvailabilityRouteImport.update({
+  id: '/carrier-availability',
+  path: '/carrier-availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrierMatchRoute = CarrierMatchRouteImport.update({
+  id: '/carrier-match',
+  path: '/carrier-match',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -130,6 +142,8 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/ai-agent': typeof AiAgentRoute
   '/board': typeof BoardRoute
+  '/carrier-availability': typeof CarrierAvailabilityRoute
+  '/carrier-match': typeof CarrierMatchRoute
   '/dashboard': typeof DashboardRoute
   '/expenses': typeof ExpensesRoute
   '/fuel': typeof FuelRoute
@@ -151,6 +165,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/ai-agent': typeof AiAgentRoute
   '/board': typeof BoardRoute
+  '/carrier-availability': typeof CarrierAvailabilityRoute
+  '/carrier-match': typeof CarrierMatchRoute
   '/dashboard': typeof DashboardRoute
   '/expenses': typeof ExpensesRoute
   '/fuel': typeof FuelRoute
@@ -173,6 +189,8 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/ai-agent': typeof AiAgentRoute
   '/board': typeof BoardRoute
+  '/carrier-availability': typeof CarrierAvailabilityRoute
+  '/carrier-match': typeof CarrierMatchRoute
   '/dashboard': typeof DashboardRoute
   '/expenses': typeof ExpensesRoute
   '/fuel': typeof FuelRoute
@@ -196,6 +214,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-agent'
     | '/board'
+    | '/carrier-availability'
+    | '/carrier-match'
     | '/dashboard'
     | '/expenses'
     | '/fuel'
@@ -217,6 +237,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-agent'
     | '/board'
+    | '/carrier-availability'
+    | '/carrier-match'
     | '/dashboard'
     | '/expenses'
     | '/fuel'
@@ -238,6 +260,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-agent'
     | '/board'
+    | '/carrier-availability'
+    | '/carrier-match'
     | '/dashboard'
     | '/expenses'
     | '/fuel'
@@ -260,6 +284,8 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AiAgentRoute: typeof AiAgentRoute
   BoardRoute: typeof BoardRoute
+  CarrierAvailabilityRoute: typeof CarrierAvailabilityRoute
+  CarrierMatchRoute: typeof CarrierMatchRoute
   DashboardRoute: typeof DashboardRoute
   ExpensesRoute: typeof ExpensesRoute
   FuelRoute: typeof FuelRoute
@@ -303,6 +329,20 @@ declare module '@tanstack/react-router' {
       path: '/board'
       fullPath: '/board'
       preLoaderRoute: typeof BoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrier-availability': {
+      id: '/carrier-availability'
+      path: '/carrier-availability'
+      fullPath: '/carrier-availability'
+      preLoaderRoute: typeof CarrierAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrier-match': {
+      id: '/carrier-match'
+      path: '/carrier-match'
+      fullPath: '/carrier-match'
+      preLoaderRoute: typeof CarrierMatchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -439,6 +479,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AiAgentRoute: AiAgentRoute,
   BoardRoute: BoardRoute,
+  CarrierAvailabilityRoute: CarrierAvailabilityRoute,
+  CarrierMatchRoute: CarrierMatchRoute,
   DashboardRoute: DashboardRoute,
   ExpensesRoute: ExpensesRoute,
   FuelRoute: FuelRoute,

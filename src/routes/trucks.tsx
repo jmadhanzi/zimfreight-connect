@@ -30,6 +30,10 @@ export const Route = createFileRoute("/trucks")({
   head: () => ({
     meta: [
       { title: "Available Trucks — ZimFreight" },
+      { property: "og:title", content: "Available Trucks — ZimFreight" },
+      { property: "og:description", content: "Browse available trucks or find AI carrier recommendations for your load." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
@@ -98,6 +102,10 @@ function TrucksPage() {
       </div>
 
       {/* Search + filter row */}
+      <Link to="/carrier-match" className="mt-6 flex items-center justify-between gap-3 rounded-lg border bg-card p-4 text-sm">
+        <span><strong>Need a truck for your load?</strong> Match shared carrier availability with AI.</span>
+        <ArrowRight className="h-4 w-4 shrink-0" />
+      </Link>
       <div className="mt-6 grid gap-3 md:grid-cols-[1fr_auto]">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

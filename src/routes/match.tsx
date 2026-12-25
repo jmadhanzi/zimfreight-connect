@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,7 +20,7 @@ import { AuthModal } from "@/components/auth/AuthModal";
 import { PricingModal } from "@/components/paywall/PricingModal";
 
 export const Route = createFileRoute("/match")({
-  head: () => ({ meta: [{ title: "Find my loads · AI matcher" }, { name: "description", content: "Describe your truck and routes and let AI find the best loads on the board." }] }),
+  head: () => ({ meta: [{ title: "Find my loads · ZimFreight AI matcher" }, { name: "description", content: "Describe your truck and routes and let AI find the best loads on the board." }, { property: "og:title", content: "Find my loads · ZimFreight" }, { property: "og:description", content: "Find loads for your truck or share availability with brokers." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: MatchPage,
 });
 
@@ -65,6 +65,10 @@ function MatchPage() {
         <p className="font-mono text-xs uppercase tracking-widest text-primary">AI load matcher</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">Find my loads</h1>
         <p className="mt-1 text-muted-foreground">Tell us about your truck, routes and availability. AI picks the best loads on the board and explains why.</p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button asChild variant="outline"><Link to="/carrier-match">Broker? Find carriers</Link></Button>
+          <Button asChild variant="outline"><Link to="/carrier-availability">Share my availability with brokers</Link></Button>
+        </div>
       </div>
       <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         <form onSubmit={submit} className="space-y-5 rounded-xl border bg-card p-5">
