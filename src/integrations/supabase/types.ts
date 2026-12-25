@@ -149,6 +149,104 @@ export type Database = {
         }
         Relationships: []
       }
+      carrier_match_listings: {
+        Row: {
+          available_from: string
+          capacity_tonnes: number
+          carrier_name: string
+          contact_whatsapp: string | null
+          cross_border: boolean
+          equipment: string
+          flex_days: number
+          home_base: string
+          min_rate_per_km: number | null
+          notes: string
+          preferred_routes: string[]
+          updated_at: string
+          user_id: string
+          zimra_registered: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          available_from: string
+          capacity_tonnes: number
+          carrier_name: string
+          contact_whatsapp?: string | null
+          cross_border?: boolean
+          equipment: string
+          flex_days?: number
+          home_base: string
+          min_rate_per_km?: number | null
+          notes?: string
+          preferred_routes?: string[]
+          updated_at?: string
+          user_id: string
+          zimra_registered?: boolean
+        }
+        Update: {
+          available_from?: string
+          capacity_tonnes?: number
+          carrier_name?: string
+          contact_whatsapp?: string | null
+          cross_border?: boolean
+          equipment?: string
+          flex_days?: number
+          home_base?: string
+          min_rate_per_km?: number | null
+          notes?: string
+          preferred_routes?: string[]
+          updated_at?: string
+          user_id?: string
+          zimra_registered?: boolean
+        }
+        Relationships: []
+      }
+      carrier_match_profiles: {
+        Row: {
+          available_from: string | null
+          capacity_tonnes: number
+          cross_border: boolean
+          equipment: string
+          flex_days: number
+          home_base: string
+          min_rate_per_km: number | null
+          notes: string
+          preferred_routes: string[]
+          updated_at: string
+          user_id: string
+          zimra_registered: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          available_from?: string | null
+          capacity_tonnes?: number
+          cross_border?: boolean
+          equipment?: string
+          flex_days?: number
+          home_base?: string
+          min_rate_per_km?: number | null
+          notes?: string
+          preferred_routes?: string[]
+          updated_at?: string
+          user_id: string
+          zimra_registered?: boolean
+        }
+        Update: {
+          available_from?: string | null
+          capacity_tonnes?: number
+          cross_border?: boolean
+          equipment?: string
+          flex_days?: number
+          home_base?: string
+          min_rate_per_km?: number | null
+          notes?: string
+          preferred_routes?: string[]
+          updated_at?: string
+          user_id?: string
+          zimra_registered?: boolean
+        }
+        Relationships: []
+      }
       load_views: {
         Row: {
           created_at: string

@@ -1,7 +1,9 @@
 // @ts-ignore bun provides this module at test time
 import { describe, expect, test } from "bun:test";
-import { carrierFits, requirementsSchema, validateCarrierMatches } from "../lib/carrierMatch";
+import { carrierFits, requirementsSchema, validateCarrierMatches, canContactCarrier, contactRequestSchema, shareListingSchema } from "../lib/carrierMatch";
 import type { CarrierListing, LoadRequirements } from "../lib/carrierMatch";
+import { getConfirmedContact } from "../lib/carrierListings.server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 const requirements: LoadRequirements = { origin: "Harare", destination: "Bulawayo", equipment: "Flatbed", weight_tonnes: 20,
   pickup_date: "2027-01-10", flex_days: 0, max_rate_per_km: 2, cross_border: false, zimra_required: false, notes: "" };
 const carrier: CarrierListing = { user_id: "11111111-1111-4111-8111-111111111111", carrier_name: "Test carrier", equipment: "Flatbed 30T", capacity_tonnes: 30,
@@ -25,4 +27,34 @@ describe("broker carrier matching", () => {
   });
   test("invalid model scores are rejected", () => expect(() => validateCarrierMatches({ matches: [{ carrier_id: carrier.user_id, score: 101, reason: "Fit", caveats: "" }] }, [carrier])).toThrow());
   test("impossible pickup dates are rejected", () => expect(requirementsSchema.safeParse({ ...requirements, pickup_date: "2027-02-30" }).success).toBe(false));
+  test("contact requires broker confirmation", () => {
+    expect(canContactCarrier(carrier, requirements, false, "2027-01-01")).toBe(false);
+    expect(canContactCarrier(carrier, requirements, true, "2027-01-01")).toBe(true);
+    expect(contactRequestSchema.safeParse({ carrier_id: carrier.user_id, requirements, confirmed: false }).success).toBe(false);
+  });
+  test("withdrawn and incompatible carriers cannot be contacted", () => {
+    expect(canContactCarrier(null, requirements, true, "2027-01-01")).toBe(false);
+    expect(canContactCarrier({ ...carrier, capacity_tonnes: 19 }, requirements, true, "2027-01-01")).toBe(false);
+    expect(canContactCarrier(carrier, requirements, true, "2027-01-11")).toBe(false);
+  });
+  test("sharing a contact requires explicit opt-in", () => {
+    expect(shareListingSchema.safeParse({ ...carrier, contact_whatsapp: "+12025550123", consent: false }).success).toBe(false);
+    expect(shareListingSchema.safeParse({ ...carrier, contact_whatsapp: "+12025550123", consent: true }).success).toBe(true);
+  });
+  test("match reasons must be concise", () => expect(() => validateCarrierMatches({ matches: [{ carrier_id: carrier.user_id, score: 90, reason: "x".repeat(241), caveats: "" }] }, [carrier])).toThrow());
+  test("recommendations are ranked best first", () => {
+    const second = { ...carrier, user_id: "22222222-2222-4222-8222-222222222222" };
+    const matches = [{ carrier_id: carrier.user_id, score: 60, reason: "Fit", caveats: "" }, { carrier_id: second.user_id, score: 95, reason: "Better route fit", caveats: "" }];
+    expect(validateCarrierMatches({ matches }, [carrier, second]).map((m) => m.score)).toEqual([95, 60]);
+  });
+  test("contact lookup only returns explicitly shared numbers after confirmation", async () => {
+    const lookup = (data: unknown) => ({ from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data, error: null }) }) }) }) }) as unknown as SupabaseClient;
+    const current = new Date().toISOString().slice(0, 10);
+    const activeCarrier = { ...carrier, available_from: current, contact_whatsapp: "+12025550123" };
+    const request = { carrier_id: carrier.user_id, requirements: { ...requirements, pickup_date: current }, confirmed: true as const };
+    expect((await getConfirmedContact(lookup(activeCarrier), request)).url).toContain("https://wa.me/12025550123?text=");
+    expect((await getConfirmedContact(lookup({ ...activeCarrier, contact_whatsapp: null }), request)).url).toBeNull();
+    expect((await getConfirmedContact(lookup(null), request)).url).toBeNull();
+    expect((await getConfirmedContact(lookup({ ...activeCarrier, capacity_tonnes: 19 }), request)).url).toBeNull();
+  });
 });

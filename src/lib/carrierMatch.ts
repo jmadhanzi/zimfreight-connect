@@ -18,6 +18,12 @@ export const listingInputSchema = z.object({
 });
 export const listingSchema = listingInputSchema.extend({ user_id: z.string().uuid(), updated_at: z.string() });
 export type CarrierListing = z.infer<typeof listingSchema>;
+export const sharedContactSchema = z.string().regex(/^\+[1-9]\d{6,14}$/, "Use an international WhatsApp number, e.g. +263771234567").nullable();
+export const shareListingSchema = listingInputSchema.extend({ contact_whatsapp: sharedContactSchema, consent: z.literal(true) });
+export const contactRequestSchema = z.object({ carrier_id: z.string().uuid(), requirements: requirementsSchema, confirmed: z.literal(true) });
+export function canContactCarrier(carrier: CarrierListing | null, requirements: LoadRequirements, confirmed: boolean, today = new Date().toISOString().slice(0, 10)) {
+  return confirmed && requirements.pickup_date >= today && carrier !== null && carrierFits(carrier, requirements, today);
+}
 const day = (s: string) => Date.parse(s + "T00:00:00Z") / 86400000;
 const equipmentName = (s: string) => s.trim().toLowerCase().replace(/\b\d+(?:\.\d+)?\s*t(?:onnes?)?\b/g, "").replace(/[^a-z]/g, "");
 
@@ -34,7 +40,7 @@ export function carrierFits(c: CarrierListing, r: LoadRequirements, today = new 
   return available - c.flex_days <= pickup + r.flex_days && available + c.flex_days >= pickup - r.flex_days;
 }
 export const matchesSchema = z.object({ matches: z.array(z.object({
-  carrier_id: z.string(), score: z.number().min(0).max(100), reason: z.string().min(1).max(600), caveats: z.string().max(600),
+  carrier_id: z.string(), score: z.number().min(0).max(100), reason: z.string().min(1).max(240), caveats: z.string().max(600),
 })).max(80) });
 export type CarrierMatch = z.infer<typeof matchesSchema>["matches"][number];
 export function validateCarrierMatches(value: unknown, candidates: CarrierListing[]): CarrierMatch[] {

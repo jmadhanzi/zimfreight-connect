@@ -3,9 +3,9 @@ import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Sparkles, Truck, ArrowRight, AlertTriangle } from "lucide-react";
-import { matchCarriers } from "@/lib/carrierMatcher.functions";
+import { matchCarriers, confirmCarrierContact } from "@/lib/carrierMatcher.functions";
 import { requirementsSchema } from "@/lib/carrierMatch";
-import type { LoadRequirements } from "@/lib/carrierMatch";
+import type { LoadRequirements, CarrierListing } from "@/lib/carrierMatch";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthModal } from "@/components/auth/AuthModal";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/carrier-match")({
   head: () => ({ meta: [
@@ -27,13 +28,17 @@ function CarrierMatchPage() {
   const { user } = useAuth();
   const [authOpen, setAuthOpen] = useState(false);
   const [validation, setValidation] = useState("");
+  const [selected, setSelected] = useState<CarrierListing | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const contact = useServerFn(confirmCarrierContact);
+  const contacting = useMutation({ mutationFn: contact, retry: false });
   const [requirements, setRequirements] = useState<LoadRequirements>({ origin: "", destination: "", equipment: "", weight_tonnes: 20,
     pickup_date: "", flex_days: 0, max_rate_per_km: null, cross_border: false, zimra_required: false, notes: "" });
   const run = useServerFn(matchCarriers);
   const mutation = useMutation({ mutationFn: run, retry: false });
   const set = <K extends keyof LoadRequirements>(key: K, value: LoadRequirements[K]) => {
     setRequirements((prev) => ({ ...prev, [key]: value }));
-    mutation.reset(); setValidation("");
+    mutation.reset(); setValidation(""); setSelected(null); setConfirmed(false); contacting.reset();
   };
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -48,7 +53,7 @@ function CarrierMatchPage() {
     <div className="mb-7 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
       <div><p className="section-kicker"><Sparkles className="h-3 w-3" /> Broker AI matching</p>
         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">Find the right carrier</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Describe your load. Get ranked truck recommendations and a clear explanation of each fit.</p></div>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Describe your load. Get ranked, opted-in carriers with a concise reason for each fit. Review and confirm before contacting anyone.</p></div>
       <Button asChild variant="outline"><Link to="/match">Find loads instead <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
     </div>
     <div className="grid items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
@@ -78,7 +83,7 @@ function CarrierMatchPage() {
         {mutation.isPending ? <div role="status" className="rounded-xl border bg-card p-8"><Sparkles className="mb-3 h-5 w-5 animate-pulse text-primary" /><p className="font-medium">Checking truck fit and explaining the best matches…</p><p className="mt-2 text-sm text-muted-foreground">This can take a little while. Please keep this page open.</p></div> : <>
           {mutation.isError && <Notice text="Could not reach live matching. Please check that you’re signed in and Lovable Cloud is available. Your requirements have been kept." />}
           {result?.error && <Notice text={result.error} />}
-          {result && !result.error && <div><h2 className="font-mono text-xs uppercase tracking-widest">{result.matches.length} carrier recommendations</h2><p className="mt-1 text-xs text-muted-foreground">Checked up to 80 shared listings for capacity, equipment, dates, price and border requirements.</p></div>}
+          {result && !result.error && <div><h2 className="font-mono text-xs uppercase tracking-widest">{result.matches.length} carrier recommendations</h2><p className="mt-1 text-xs text-muted-foreground">Checked {result.checked} shared listings (up to 80) for capacity, equipment, dates, price and border requirements. Scores are AI estimates, not guarantees.</p></div>}
           {result && !result.error && result.matches.length === 0 && <Notice text="No shared carriers fit these requirements right now. Try widening your date window or adjusting equipment and budget. Carriers can share availability from AI Match." />}
           {!result && !mutation.isError && <div className="rounded-xl border border-dashed p-10 text-center"><Truck className="mx-auto h-7 w-7 text-muted-foreground" /><h2 className="mt-4 text-lg font-semibold">Your next carrier starts here</h2><p className="mt-2 text-sm text-muted-foreground">Add your load requirements to see the strongest fits, reasons and anything you should confirm.</p><Link to="/carrier-availability" className="mt-5 inline-flex text-sm font-medium text-primary">Carrier? Share your availability →</Link></div>}
           {result?.matches.map((match, index) => {
@@ -89,12 +94,25 @@ function CarrierMatchPage() {
               <p className="mt-3 text-sm">{match.reason}</p>
               {match.caveats && <p className="mt-2 flex gap-2 text-sm text-muted-foreground"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />{match.caveats}</p>}
               <div className="mt-4 border-t pt-3 text-xs text-muted-foreground">Preferred: {carrier.preferred_routes.join(", ")} · Available {carrier.available_from} ±{carrier.flex_days}d · {carrier.min_rate_per_km === null ? "Rate to confirm" : `$${carrier.min_rate_per_km.toFixed(2)}/km`}</div>
+              <Button className="mt-4" variant="outline" onClick={() => { setSelected(carrier); setConfirmed(false); contacting.reset(); }}>Review before contacting</Button>
             </article>;
           })}
           {!!result?.matches.length && <p className="text-xs text-muted-foreground">AI recommendations are not bookings. Confirm capacity, availability, documents and rates directly before dispatch.</p>}
         </>}
       </section>
     </div><AuthModal open={authOpen} onOpenChange={setAuthOpen} />
+    <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) { setSelected(null); setConfirmed(false); contacting.reset(); } }}>
+      <DialogContent className="max-w-lg rounded-xl bg-card">
+        <DialogTitle>Confirm before contacting</DialogTitle>
+        <DialogDescription>Review this load for {selected?.carrier_name}. No message or booking is created automatically.</DialogDescription>
+        <div className="rounded-lg border p-4 text-sm"><p className="font-medium">{requirements.origin} → {requirements.destination}</p><p className="mt-2 text-muted-foreground">{requirements.weight_tonnes}t · {requirements.equipment} · Pickup {requirements.pickup_date} ±{requirements.flex_days} days</p><p className="mt-2 text-muted-foreground">{requirements.max_rate_per_km === null ? "Budget to agree" : `Maximum $${requirements.max_rate_per_km.toFixed(2)}/km`} · {requirements.cross_border ? "Cross-border" : "Domestic"}{requirements.zimra_required ? " · ZIMRA required" : ""}</p></div>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={confirmed} disabled={contacting.isPending || !!contacting.data?.url} onChange={(e) => { setConfirmed(e.target.checked); contacting.reset(); }} className="mt-1" />I have reviewed this match and will confirm availability, capacity, documents and rates with the carrier before dispatch.</label>
+        {!contacting.data?.url && <Button disabled={!confirmed || contacting.isPending} onClick={() => { if (selected && confirmed && !contacting.isPending) contacting.mutate({ data: { carrier_id: selected.user_id, requirements, confirmed: true } }); }}>{contacting.isPending ? "Checking shared contact…" : "Confirm and get contact"}</Button>}
+        {contacting.data?.error && <p role="alert" className="text-sm text-destructive">{contacting.data.error}</p>}
+        {contacting.isError && <p role="alert" className="text-sm text-destructive">Could not verify this shared contact. No contact was made. Please try again.</p>}
+        {contacting.data?.url && <><p role="status" className="text-sm text-muted-foreground">Contact confirmed. WhatsApp opens a draft; you choose whether to send it.</p><Button asChild><a href={contacting.data.url} target="_blank" rel="noopener noreferrer">Open WhatsApp draft</a></Button></>}
+      </DialogContent>
+    </Dialog>
   </div>;
 }
 function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) { return <div className="space-y-1.5"><Label htmlFor={id} className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</Label>{children}</div>; }

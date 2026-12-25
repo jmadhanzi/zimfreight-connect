@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { requirementsSchema, listingInputSchema } from "./carrierMatch";
+import { requirementsSchema, shareListingSchema, contactRequestSchema } from "./carrierMatch";
 
 export const matchCarriers = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -13,7 +12,7 @@ export const matchCarriers = createServerFn({ method: "POST" })
 
 export const shareCarrierListing = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data) => listingInputSchema.extend({ consent: z.literal(true) }).parse(data))
+  .inputValidator((data) => shareListingSchema.parse(data))
   .handler(async ({ data, context }) => {
     const { saveListing } = await import("./carrierListings.server");
     const { consent: _consent, ...listing } = data;
@@ -24,4 +23,12 @@ export const removeCarrierListing = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const { removeListing } = await import("./carrierListings.server");
     return removeListing(context.supabase, context.userId);
+  });
+
+export const confirmCarrierContact = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => contactRequestSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { getConfirmedContact } = await import("./carrierListings.server");
+    return getConfirmedContact(context.supabase, data);
   });
